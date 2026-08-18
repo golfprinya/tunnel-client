@@ -49,7 +49,7 @@
   };
 
   const formatEventForSearch = (ev: LogEvent): string => {
-    const t = ev.time ? new Date(ev.time).toISOString() : "";
+    const t = ev.time || "";
     const lvl = (ev.level || "").toUpperCase();
     const attrs = ev.attrs || {};
     const comp = (attrs as Record<string, unknown>).component
@@ -70,7 +70,7 @@
   };
 
   const formatEvent = (ev: LogEvent): string => {
-    const t = ev.time ? new Date(ev.time).toISOString() : "";
+    const t = ev.time || "";
     const lvl = (ev.level || "").toUpperCase();
     const attrs = ev.attrs || {};
     const comp = (attrs as Record<string, unknown>).component
